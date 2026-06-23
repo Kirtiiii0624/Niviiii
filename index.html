@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Mishriiii ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+/* INTRO SCREEN */
+#intro{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:black;
+    animation:fadeIn 2s ease;
+}
+
+#intro h1{
+    font-size:2rem;
+    opacity:0.8;
+}
+
+/* START SCREEN */
+#start{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+#cake{
+    font-size:160px;
+    cursor:pointer;
+    filter:drop-shadow(0 0 30px pink);
+    transition:0.4s;
+}
+
+#cake:hover{transform:scale(1.1);}
+
+/* MAIN */
+#page{
+    display:none;
+    padding:40px;
+    text-align:center;
+}
+
+/* TITLE */
+h1{
+    font-size:3rem;
+    text-shadow:0 0 20px pink;
+}
+
+/* SECTIONS */
+.section{
+    max-width:800px;
+    margin:60px auto;
+    font-size:1.2rem;
+    line-height:1.8;
+    opacity:0;
+    transform:translateY(40px);
+    animation:up 1s forwards;
+}
+
+.section:nth-child(2){animation-delay:0.3s;}
+.section:nth-child(3){animation-delay:0.6s;}
+.section:nth-child(4){animation-delay:0.9s;}
+
+@keyframes up{
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    font-size:18px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* FIREWORKS */
+.spark{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:yellow;
+    border-radius:50%;
+    animation:boom 1s ease-out forwards;
+}
+
+@keyframes boom{
+    to{
+        transform:translate(var(--x), var(--y));
+        opacity:0;
+    }
+}
+
+/* FADE */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>🎬 A small story for someone special...</h1>
+</div>
+
+<!-- START -->
+<div id="start">
+    <div id="cake" onclick="start()">🎂</div>
+    <p>Tap to begin ❤️</p>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="page">
+
+    <h1>🎉 Happy Birthday Mishriiii ❤️</h1>
+
+    <div class="section">
+        You are not just a person in my life, you are a feeling that stays.
+        A calm place in chaos, a smile in silence, and a memory I never want to lose.
+    </div>
+
+    <div class="section">
+        Every moment with you becomes something I replay in my mind again and again.
+        Even the smallest conversations feel special when it’s you.
+    </div>
+
+    <div class="section">
+        I don’t know what the future holds, but I know this —
+        you will always matter to me in ways I can’t fully explain.
+    </div>
+
+    <div class="section">
+        — With all my heart  
+        <br><br>
+        Kirtiiii 🤍
+    </div>
+
+</div>
+
+<script>
+
+setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("start").style.display="flex";
+},2500);
+
+function start(){
+
+    document.getElementById("start").style.display="none";
+    document.getElementById("page").style.display="block";
+
+    setInterval(hearts,200);
+    setInterval(fireworks,500);
+}
+
+/* hearts */
+function hearts(){
+    let h=document.createElement("div");
+    h.innerHTML="💖";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+}
+
+/* fireworks */
+function fireworks(){
+    for(let i=0;i<5;i++){
+        let s=document.createElement("div");
+        s.className="spark";
+        s.style.left="50vw";
+        s.style.top="50vh";
+
+        let x=(Math.random()-0.5)*600+"px";
+        let y=(Math.random()-0.5)*600+"px";
+
+        s.style.setProperty("--x",x);
+        s.style.setProperty("--y",y);
+
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),1000);
+    }
+}
+
+</script>
+
+</body>
+</html>
